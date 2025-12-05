@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Ordens de Serviço</title>
+    <!-- Importa o CSS externo da pasta public/css/style.css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Gestão de Ordens de Serviço</h1>
+
+        <!-- FORMULÁRIO -->
+        <div style="background: #f8f9fa; padding: 20px; border-radius: 5px; border: 1px solid #ddd;">
+            <h2 id="formTitle">Nova Ordem de Serviço</h2>
+
+            <div class="form-grid">
+                <div class="full-width">
+                    <label>Título</label>
+                    <input type="text" id="titulo" placeholder="Ex: Manutenção de Ar Condicionado" required>
+                </div>
+
+                <div class="full-width">
+                    <label>Descrição Detalhada</label>
+                    <textarea id="descricao" rows="2" placeholder="Descreva o serviço..." required></textarea>
+                </div>
+
+                <div>
+                    <label>Setor Solicitante</label>
+                    <input type="text" id="setor" placeholder="Ex: TI, RH..." required>
+                </div>
+
+                <div>
+                    <label>Valor do Serviço (R$)</label>
+                    <input type="number" id="valor" step="0.01" required>
+                </div>
+
+                <div>
+                    <label>Prioridade</label>
+                    <select id="prioridade">
+                        <option value="baixa">Baixa</option>
+                        <option value="média">Média</option>
+                        <option value="alta">Alta</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Prazo Estimado (Opcional)</label>
+                    <input type="date" id="prazoEstimado">
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="aberta">Aberta</option>
+                        <option value="em andamento">Em Andamento</option>
+                        <option value="concluída">Concluída</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Responsável (Opcional)</label>
+                    <input type="text" id="responsavel" placeholder="Nome do técnico">
+                </div>
+            </div>
+
+            <button class="btn-save" onclick="salvarOS()" id="btnSalvar">Salvar Ordem de Serviço</button>
+            <button class="btn-cancel" onclick="limparFormulario()" style="display:none;" id="btnCancelar">Cancelar
+                Edição</button>
+        </div>
+
+        <!-- FILTROS -->
+        <div class="filtros-container">
+            <div>
+                <label>Filtrar por Título</label>
+                <input type="text" id="filtroTitulo" placeholder="Pesquisar...">
+            </div>
+            <div>
+                <label>Status</label>
+                <select id="filtroStatus">
+                    <option value="">Todos</option>
+                    <option value="aberta">Aberta</option>
+                    <option value="em andamento">Em Andamento</option>
+                    <option value="concluída">Concluída</option>
+                </select>
+            </div>
+            <div>
+                <label>Prioridade</label>
+                <select id="filtroPrioridade">
+                    <option value="">Todas</option>
+                    <option value="alta">Alta</option>
+                    <option value="média">Média</option>
+                    <option value="baixa">Baixa</option>
+                </select>
+            </div>
+            <button class="btn-filter" onclick="carregarOrdens()">Filtrar</button>
+        </div>
+
+        <!-- LISTAGEM -->
+        <div id="listaOS">
+            <!-- Itens injetados via JS -->
+        </div>
+    </div>
+
+    <!-- Importa o JS externo da pasta public/js/script.js -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>
